@@ -475,8 +475,9 @@
 
     .search-mini-item {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-start;
       align-items: center;
+      gap: 6px;
       padding: 6px 8px;
       margin-bottom: 4px;
       border-radius: 10px;
@@ -492,6 +493,8 @@
       transform: translateY(-1px);
     }
     .mini-meta-main {
+      flex: 1 1 auto;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -507,6 +510,7 @@
       color: var(--text-sub);
     }
     .mini-right {
+      flex: 0 0 auto;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -527,10 +531,9 @@
     }
     /* 搜索结果每一行的收藏按钮 */
     .mini-fav-btn {
-      flex: 0 0 auto;
+      flex: 0 0 22px;
       width: 22px;
       height: 22px;
-      margin-right: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3595,7 +3598,7 @@
           ev.stopPropagation();
           toggleFavoriteTrack(track);
         });
-        item.appendChild(meta);item.appendChild(favBtn);item.appendChild(right);
+        item.appendChild(meta);item.appendChild(right);item.appendChild(favBtn);
         item.addEventListener('click',()=>{
           const visible=getInterleavedSearchList();
           const idx=visible.findIndex(x=>x.uid===track.uid);
