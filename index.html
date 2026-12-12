@@ -1593,7 +1593,7 @@
       <div class="logo-area">
         <div class="pikachu-box ripple-target" id="avatar-box" title="点击更换头像 / Click to change avatar">
           <!-- Music 头像：内联 SVG，无需外部图片文件；可点击更换为本地图片 -->
-          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23ffd6e8%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23e2d4ff%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2750%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2743%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.65%27%20stroke-width%3D%272%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2769%27%20font-size%3D%2758%27%20font-family%3D%27Georgia%2Cserif%27%20font-style%3D%27italic%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%23ffffff%27%3EM%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Music" class="pikachu-img" id="avatar-img">
+          <img src="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23333a47%27%2F%3E%3Cstop%20offset%3D%270.5%27%20stop-color%3D%27%23171b24%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2305070c%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2750%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2743%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.75%27%20stroke-width%3D%272%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2769%27%20font-size%3D%2758%27%20font-family%3D%27Georgia%2Cserif%27%20font-style%3D%27italic%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%23ffffff%27%3EM%3C%2Ftext%3E%3C%2Fsvg%3E" alt="Music" class="pikachu-img" id="avatar-img">
           <button class="avatar-reset-btn" id="avatar-reset-btn" type="button" title="恢复默认头像 / Reset avatar">↺</button>
           <input type="file" id="avatar-input" accept="image/*" hidden>
         </div>
@@ -2173,6 +2173,12 @@
       document.querySelectorAll('.theme-btn').forEach(btn=>{
         btn.classList.toggle('active',btn.dataset.theme===theme);
       });
+      // 默认头像跟随主题换色；已上传的自定义头像不受影响
+      if(dom.avatarImg){
+        let hasCustom=false;
+        try{hasCustom=!!localStorage.getItem(AVATAR_STORAGE_KEY);}catch(e){}
+        if(!hasCustom) dom.avatarImg.src=getDefaultAvatarSrc();
+      }
     }
 
     // ========== 旧的质量映射函数，暂时保留（不再使用 API 的 quality 字段） ==========
@@ -3966,6 +3972,12 @@
     // ===================== 可编辑网站名称 / 可更换头像 =====================
     const SITE_TITLE_STORAGE_KEY='avril-music-site-title';
     const AVATAR_STORAGE_KEY='avril-music-avatar';
+    // 默认头像按主题换色（内联 SVG，无需外部图片）；用户上传的自定义头像不受影响
+    const DEFAULT_AVATAR_SRC={
+      pink:'data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23333a47%27%2F%3E%3Cstop%20offset%3D%270.5%27%20stop-color%3D%27%23171b24%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%2305070c%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2750%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2743%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.75%27%20stroke-width%3D%272%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2769%27%20font-size%3D%2758%27%20font-family%3D%27Georgia%2Cserif%27%20font-style%3D%27italic%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%23ffffff%27%3EM%3C%2Ftext%3E%3C%2Fsvg%3E',
+      blue:'data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%235ed8a0%27%2F%3E%3Cstop%20offset%3D%270.5%27%20stop-color%3D%27%2331c27c%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%231a9e63%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2750%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2743%27%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.75%27%20stroke-width%3D%272%27%2F%3E%3Ctext%20x%3D%2750%27%20y%3D%2769%27%20font-size%3D%2758%27%20font-family%3D%27Georgia%2Cserif%27%20font-style%3D%27italic%27%20font-weight%3D%27bold%27%20text-anchor%3D%27middle%27%20fill%3D%27%23ffffff%27%3EM%3C%2Ftext%3E%3C%2Fsvg%3E'
+    };
+    function getDefaultAvatarSrc(){ return DEFAULT_AVATAR_SRC[state.theme]||DEFAULT_AVATAR_SRC.pink; }
 
     function loadSiteTitle(){
       if(!dom.siteTitle) return;
@@ -4005,15 +4017,14 @@
 
     function loadAvatar(){
       if(!dom.avatarImg) return;
-      try{
-        const v=localStorage.getItem(AVATAR_STORAGE_KEY);
-        if(v) dom.avatarImg.src=v;
-      }catch(e){}
+      let v='';
+      try{ v=localStorage.getItem(AVATAR_STORAGE_KEY)||''; }catch(e){}
+      dom.avatarImg.src = v || getDefaultAvatarSrc();
     }
     function resetAvatar(){
       if(!dom.avatarImg) return;
-      dom.avatarImg.src=dom.defaultAvatarSrc;
-      try{localStorage.removeItem(AVATAR_STORAGE_KEY);}catch(e){}
+      try{ localStorage.removeItem(AVATAR_STORAGE_KEY); }catch(e){}
+      dom.avatarImg.src=getDefaultAvatarSrc();
       showToast(state.language==='en'?'Avatar reset':'已恢复默认头像');
     }
     function setupAvatar(){
