@@ -255,25 +255,6 @@
       box-shadow: 0 3px 8px rgba(0,0,0,0.16);
     }
 
-    .shortcut-hint {
-      max-width: 260px;
-      text-align: right;
-    }
-
-    .shortcut-toggle-btn {
-      border: none;
-      border-radius: 999px;
-      width: 28px; height: 28px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0,0,0,0.4);
-      color: var(--text-sub);
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(0,0,0,0.9);
-      font-size: 15px;
-    }
-
     /* 布局修正：左右也参与分配宽度，不再挤出空白 */
     .layout {
       flex: 1;
@@ -1235,32 +1216,6 @@
       margin-top:4px;
     }
 
-    /* 快捷键说明 */
-    .shortcut-grid {
-      display:grid;
-      grid-template-columns:repeat(2,minmax(0,1fr));
-      gap:6px;
-      margin-top:6px;
-      font-size:12px;
-    }
-    .shortcut-card {
-      border-radius:12px;
-      padding:6px 8px;
-      background:rgba(15,18,52,0.95);
-      border:1px solid rgba(255,255,255,0.12);
-      display:flex;
-      flex-direction:column;
-      gap:3px;
-    }
-    .shortcut-label { font-size:11px; color:var(--text-sub); }
-    .shortcut-key { display:flex; flex-wrap:wrap; gap:3px; }
-    .shortcut-key kbd {
-      padding:2px 6px;
-      border-radius:6px;
-      border:1px solid rgba(255,255,255,0.4);
-      font-size:11px;
-      background:rgba(0,0,0,0.3);
-    }
 
     @media (max-width:1080px){
       .layout{
@@ -1324,7 +1279,6 @@
     .lang-toggle,.theme-toggle{border:1px solid rgba(120,200,255,0.25) !important;background:rgba(6,9,20,0.8) !important;}
     .lang-btn,.theme-btn{color:#8f9bc4 !important;}
     .lang-btn.active,.theme-btn.active{background:linear-gradient(135deg,#00e5ff,#8a5cff) !important;color:#04050a !important;box-shadow:0 3px 12px rgba(0,229,255,0.45) !important;text-shadow:none !important;}
-    .shortcut-toggle-btn{background:rgba(8,12,24,0.85) !important;color:#8f9bc4 !important;box-shadow:0 3px 10px rgba(0,0,0,0.6) !important;}
     .panel{background:var(--panel-glass-soft) !important;border:1px solid rgba(120,200,255,0.18) !important;box-shadow:0 10px 28px rgba(0,0,0,0.8),inset 0 1px 0 rgba(255,255,255,0.03) !important;}
     .chip{background:rgba(0,229,255,0.10) !important;color:#7fe9ff !important;border:1px solid rgba(0,229,255,0.35) !important;}
     .btn{background:linear-gradient(135deg,#00d0e6,#7a4dff) !important;color:#f7fbff !important;box-shadow:0 6px 16px rgba(0,180,220,0.35),0 0 16px rgba(122,77,255,0.25) !important;}
@@ -1387,8 +1341,6 @@
     .modal-title-icon{background:linear-gradient(135deg,#00e5ff,#8a5cff) !important;box-shadow:0 3px 10px rgba(0,229,255,0.3) !important;}
     .modal-close-btn{color:#8f9bc4 !important;}
     .modal input{background:rgba(6,9,20,0.92) !important;border:1px solid rgba(120,200,255,0.25) !important;color:#eaf2ff !important;}
-    .shortcut-card{background:rgba(10,14,30,0.85) !important;border:1px solid rgba(120,200,255,0.18) !important;}
-    .shortcut-key kbd{border:1px solid rgba(0,229,255,0.35) !important;background:rgba(0,229,255,0.08) !important;color:#a9b8dc !important;}
     /* ===== 收藏备份 / 恢复按钮（暗黑霓虹风） ===== */
     .library-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
     .library-actions .btn{font-size:13px;padding:8px 14px;border-radius:999px;white-space:nowrap;}
@@ -1396,14 +1348,17 @@
     .backup-btn:hover{background:linear-gradient(135deg,#0e4d63,#174b82) !important;transform:translateY(-1px);box-shadow:0 0 16px rgba(0,229,255,0.32);}
     .restore-btn{background:linear-gradient(135deg,#2a1b4d,#3b1f5e) !important;color:#c9a7ff !important;border:1.5px solid rgba(138,92,255,0.55) !important;font-weight:600;box-shadow:0 0 12px rgba(138,92,255,0.18);}
     .restore-btn:hover{background:linear-gradient(135deg,#38245f,#4a286f) !important;transform:translateY(-1px);box-shadow:0 0 16px rgba(138,92,255,0.32);}
-    @media(max-width:1000px){
-      .shortcut-hint{display:none;}
-    }
+    .sync-btn{background:linear-gradient(135deg,#123a4d,#2a1b4d) !important;color:#c9a7ff !important;border:1.5px solid rgba(138,92,255,0.55) !important;font-weight:600;box-shadow:0 0 12px rgba(138,92,255,0.18);}
+    .sync-btn:hover{background:linear-gradient(135deg,#174d63,#38245f) !important;transform:translateY(-1px);box-shadow:0 0 16px rgba(138,92,255,0.32);}
+    .sync-field{margin:10px 0;}
+    .sync-label{display:block;font-size:12px;margin-bottom:5px;opacity:.85;}
+    .sync-check-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:12px 0 4px;}
+    .sync-help{font-size:11px;line-height:1.6;opacity:.65;margin:8px 0 0;}
+    .sync-status{font-size:12px;min-height:16px;margin:10px 0 0;opacity:.8;}
     @media(max-width:760px){
       header{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px;}
       header .logo-area{justify-content:flex-start;}
       header .header-controls{justify-content:center;gap:8px 10px;flex-wrap:wrap;}
-      .shortcut-hint{display:none;}
       .library-actions{justify-content:center;flex-wrap:wrap;}
       .library-actions .btn{font-size:12px;padding:8px 14px;}
     }
@@ -1494,7 +1449,6 @@
     html[data-theme="blue"] .theme-btn{color:#6b8f7d !important;}
     html[data-theme="blue"] .lang-btn.active,
     html[data-theme="blue"] .theme-btn.active{background:linear-gradient(135deg,#31c27c,#1a9e63) !important;color:#fff !important;box-shadow:0 3px 8px rgba(26,158,99,0.4) !important;}
-    html[data-theme="blue"] .shortcut-toggle-btn{background:rgba(255,255,255,0.75) !important;color:#6b8f7d !important;box-shadow:0 3px 8px rgba(49,194,124,0.18) !important;}
     html[data-theme="blue"] .panel{background:var(--panel-glass-soft) !important;border:1px solid rgba(49,194,124,0.45) !important;box-shadow:0 10px 26px rgba(49,194,124,0.18) !important;}
     html[data-theme="blue"] .chip{background:rgba(26,158,99,0.12) !important;color:#2f7a55 !important;border:1px solid rgba(49,194,124,0.5) !important;}
     html[data-theme="blue"] .btn{background:linear-gradient(135deg,#31c27c,#1a9e63) !important;color:#fff !important;box-shadow:0 6px 14px rgba(26,158,99,0.35) !important;}
@@ -1563,12 +1517,12 @@
     html[data-theme="blue"] .modal-title-icon{background:linear-gradient(135deg,#bfe9d3,#d4efdf) !important;box-shadow:0 3px 8px rgba(26,158,99,0.3) !important;}
     html[data-theme="blue"] .modal-close-btn{color:#7fa08d !important;}
     html[data-theme="blue"] .modal input{background:rgba(255,255,255,0.95) !important;border:1px solid rgba(49,194,124,0.6) !important;color:#234a38 !important;}
-    html[data-theme="blue"] .shortcut-card{background:rgba(255,255,255,0.8) !important;border:1px solid rgba(49,194,124,0.45) !important;}
-    html[data-theme="blue"] .shortcut-key kbd{border:1px solid rgba(49,194,124,0.7) !important;background:rgba(190,235,210,0.85) !important;color:#587566 !important;}
     html[data-theme="blue"] .backup-btn{background:linear-gradient(135deg,#c8ecd8,#e2f5e9) !important;color:#136f45 !important;border:1.5px solid #7dd6a8 !important;box-shadow:0 3px 10px rgba(49,194,124,0.18);}
     html[data-theme="blue"] .backup-btn:hover{background:linear-gradient(135deg,#97dcb5,#d6eedf) !important;}
     html[data-theme="blue"] .restore-btn{background:linear-gradient(135deg,#d6eedf,#e2f5e9) !important;color:#2f7a55 !important;border:1.5px solid #9ad9b7 !important;box-shadow:0 3px 10px rgba(41,173,106,0.18);}
     html[data-theme="blue"] .restore-btn:hover{background:linear-gradient(135deg,#a9dfc0,#d6eedf) !important;}
+    html[data-theme="blue"] .sync-btn{background:linear-gradient(135deg,#d6eedf,#c8ecd8) !important;color:#136f45 !important;border:1.5px solid #7dd6a8 !important;box-shadow:0 3px 10px rgba(49,194,124,0.18);}
+    html[data-theme="blue"] .sync-btn:hover{background:linear-gradient(135deg,#a9dfc0,#97dcb5) !important;}
     html[data-theme="blue"] .signature-line:hover{background:rgba(255,255,255,0.6) !important;}
     html[data-theme="blue"] .signature-line:focus{background:rgba(255,255,255,0.95) !important;box-shadow:0 0 0 2px rgba(26,158,99,0.35) !important;color:#166844 !important;}
     html[data-theme="blue"] .signature-line:empty::before{color:#a2bdae !important;}
@@ -1612,13 +1566,10 @@
           <button class="theme-btn active" data-theme="pink" title="暗黑炫酷皮肤">🖤 黑</button>
           <button class="theme-btn" data-theme="blue">🍃 绿</button>
         </div>
-        <div class="shortcut-hint" data-i18n="shortcutHint">
-          快捷键：Space 播放/暂停 · ←/→ 跳转 · ↑/↓ 音量 · N/P 切歌 · F 收藏 · L 切换歌词效果
-        </div>
-        <button id="shortcut-toggle-btn" class="shortcut-toggle-btn ripple-target" title="快捷键说明">⌨️</button>
         <div class="library-actions">
           <button id="backup-btn" class="btn backup-btn ripple-target" data-i18n="backupBtn" title="备份全部设置到文件">💾 备份设置</button>
           <button id="restore-btn" class="btn restore-btn ripple-target" data-i18n="restoreBtn" title="从文件恢复全部设置">📂 恢复设置</button>
+          <button id="sync-btn" class="btn sync-btn ripple-target" data-i18n="syncBtn" title="多台设备同步收藏、歌单和设置">☁️ 云同步</button>
           <input id="restore-input" type="file" accept="application/json,.json" style="display:none;" />
         </div>
       </div>
@@ -1829,56 +1780,40 @@
     </div>
   </div>
 
-  <!-- 快捷键说明弹窗 -->
-  <div id="shortcut-modal" class="modal-backdrop">
+  <!-- 云同步配置弹窗 -->
+  <div id="sync-modal" class="modal-backdrop">
     <div class="modal ripple-target">
       <div class="modal-header">
         <div class="modal-title-wrap">
-          <div class="modal-title-icon">⌨️</div>
-          <span data-i18n="shortcutPanelTitle">快捷键说明</span>
+          <div class="modal-title-icon">☁️</div>
+          <span data-i18n="syncPanelTitle">云同步</span>
         </div>
-        <button id="shortcut-close" class="modal-close-btn">×</button>
+        <button id="sync-close" class="modal-close-btn">×</button>
       </div>
-      <p class="modal-desc" data-i18n="shortcutPanelDesc">
-        使用键盘可以更加方便地控制Music Station：
-      </p>
-      <div class="shortcut-grid">
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutPlayPause">播放 / 暂停</div>
-          <div class="shortcut-key"><kbd>Space</kbd></div>
-        </div>
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutSeek">快退 / 快进 5 秒</div>
-          <div class="shortcut-key"><kbd>←</kbd><kbd>→</kbd></div>
-        </div>
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutVolume">音量加 / 减</div>
-          <div class="shortcut-key"><kbd>↑</kbd><kbd>↓</kbd></div>
-        </div>
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutPrevNext">上一首 / 下一首</div>
-          <div class="shortcut-key"><kbd>P</kbd><kbd>N</kbd></div>
-        </div>
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutFav">收藏 / 取消收藏</div>
-          <div class="shortcut-key"><kbd>F</kbd></div>
-        </div>
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutLyricsFX">切换歌词炫酷效果</div>
-          <div class="shortcut-key"><kbd>L</kbd></div>
-        </div>
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutMute">静音 / 取消静音</div>
-          <div class="shortcut-key"><kbd>M</kbd></div>
-        </div>
-        <div class="shortcut-card">
-          <div class="shortcut-label" data-i18n="shortcutFocusSearch">聚焦搜索框</div>
-          <div class="shortcut-key"><kbd>/</kbd></div>
-        </div>
+      <p class="modal-desc" data-i18n="syncPanelDesc">在多台设备填写相同配置，收藏、歌单和设置会自动同步。</p>
+      <div class="sync-field">
+        <label class="sync-label" data-i18n="syncCodeLabel">同步码</label>
+        <input id="sync-code-input" type="text" data-i18n-ph="syncCodePh" placeholder="例如 my-music-2026" autocomplete="off" />
       </div>
-      <p class="modal-desc" style="margin-top:10px;" data-i18n="shortcutCloseModal">
-        提示：按 Esc 可以关闭弹窗。
-      </p>
+      <div class="sync-field">
+        <label class="sync-label" data-i18n="syncGistLabel">Gist ID</label>
+        <input id="sync-gist-input" type="text" data-i18n-ph="syncGistPh" placeholder="GitHub 上创建的 Secret Gist ID" autocomplete="off" />
+      </div>
+      <div class="sync-field">
+        <label class="sync-label" data-i18n="syncTokenLabel">GitHub Token</label>
+        <input id="sync-token-input" type="password" data-i18n-ph="syncTokenPh" placeholder="仅勾选 gist 权限的 PAT" autocomplete="off" />
+      </div>
+      <label class="sync-check-row">
+        <input id="sync-auto-check" type="checkbox" checked />
+        <span data-i18n="syncAutoLabel">自动同步（变更时上传，打开时拉取）</span>
+      </label>
+      <p class="sync-help" data-i18n="syncHelp">只需在 GitHub 新建一个空 Secret Gist，把它的 ID 和仅 gist 权限的 Token 填进来；其他设备填同样的内容即可。</p>
+      <p id="sync-status" class="sync-status"></p>
+      <div class="modal-actions">
+        <button id="sync-save-btn" class="btn btn-ghost ripple-target" data-i18n="syncSaveBtn">保存配置</button>
+        <button id="sync-download-btn" class="btn btn-ghost ripple-target" data-i18n="syncDownloadBtn">↓ 下载</button>
+        <button id="sync-upload-btn" class="btn btn-secondary ripple-target" data-i18n="syncUploadBtn">↑ 上传</button>
+      </div>
     </div>
   </div>
 
@@ -1890,18 +1825,6 @@
       zh: {
         appTitle:"Music Station",
         authorLabel:"作者：Zhenchao Jin + GPT 5.1",
-        shortcutHint:"快捷键：Space 播放/暂停 · ←/→ 跳转 · ↑/↓ 音量 · N/P 切歌 · F 收藏 · L 切换歌词效果",
-        shortcutPanelTitle:"快捷键说明",
-        shortcutPanelDesc:"使用键盘可以更加方便地控制Music Station：",
-        shortcutPlayPause:"播放 / 暂停",
-        shortcutSeek:"快退 / 快进 5 秒",
-        shortcutVolume:"音量加 / 减",
-        shortcutPrevNext:"上一首 / 下一首",
-        shortcutFav:"收藏 / 取消收藏当前歌曲",
-        shortcutLyricsFX:"切换歌词炫酷效果",
-        shortcutMute:"静音 / 取消静音",
-        shortcutFocusSearch:"聚焦搜索框",
-        shortcutCloseModal:"提示：按 Esc 可以关闭弹窗。",
         searchTitle:"歌曲搜索",
         searchSubtitle:"支持网易云 / QQ / 酷我 / JOOX",
         searchButton:"搜索",
@@ -1973,23 +1896,35 @@
         modalNewPlaylistTitle:"新建歌单",
         modalNewPlaylistDesc:"给你的歌单取一个可爱的名字吧～",
         modalConfirm:"确定",
-        modalCancel:"取消"
+        modalCancel:"取消",
+        syncBtn:"☁️ 云同步",
+        syncPanelTitle:"云同步",
+        syncPanelDesc:"在多台设备填写相同配置，收藏、歌单和设置会自动同步。",
+        syncCodeLabel:"同步码",
+        syncCodePh:"例如 my-music-2026",
+        syncGistLabel:"Gist ID",
+        syncGistPh:"GitHub 上创建的 Secret Gist ID",
+        syncTokenLabel:"GitHub Token",
+        syncTokenPh:"仅勾选 gist 权限的 PAT",
+        syncAutoLabel:"自动同步（变更时上传，打开时拉取）",
+        syncHelp:"只需在 GitHub 新建一个空 Secret Gist，把它的 ID 和仅 gist 权限的 Token 填进来；其他设备填同样的内容即可。Token 只保存在本机浏览器。",
+        syncSaveBtn:"保存配置",
+        syncUploadBtn:"↑ 上传",
+        syncDownloadBtn:"↓ 下载",
+        syncStatusIdle:"",
+        syncStatusWorking:"正在同步…",
+        toastSyncSaved:"云同步配置已保存。",
+        toastSyncNeedConfig:"请先填写同步码、Gist ID 和 Token。",
+        toastSyncUploaded:"已上传到云端。",
+        toastSyncDownloaded:"已从云端同步完成。",
+        toastSyncUpToDate:"云端没有新内容，本地已是最新。",
+        toastSyncNoData:"云端还没有备份，请先上传。",
+        toastSyncFailed:"同步失败，请检查 Gist ID、Token 和网络。",
+        toastSyncMerged:"云端收藏已合并到本地。"
       },
       en: {
         appTitle:"Music Station",
         authorLabel:"Author: Zhenchao Jin + GPT 5.1",
-        shortcutHint:"Shortcuts: Space Play/Pause · ←/→ Seek · ↑/↓ Volume · N/P Track · F Fav · L Lyrics FX",
-        shortcutPanelTitle:"Keyboard Shortcuts",
-        shortcutPanelDesc:"Control Music Station more easily with your keyboard:",
-        shortcutPlayPause:"Play / Pause",
-        shortcutSeek:"Seek backward / forward 5s",
-        shortcutVolume:"Volume up / down",
-        shortcutPrevNext:"Previous / Next track",
-        shortcutFav:"Favorite / unfavorite current track",
-        shortcutLyricsFX:"Toggle lyrics FX",
-        shortcutMute:"Mute / unmute",
-        shortcutFocusSearch:"Focus on search box",
-        shortcutCloseModal:"Tip: press Esc to close dialogs.",
         searchTitle:"Search",
         searchSubtitle:"Supports Netease / QQ / Kuwo / JOOX",
         searchButton:"Search",
@@ -2061,7 +1996,31 @@
         modalNewPlaylistTitle:"Create Playlist",
         modalNewPlaylistDesc:"Give your playlist a cute name!",
         modalConfirm:"Confirm",
-        modalCancel:"Cancel"
+        modalCancel:"Cancel",
+        syncBtn:"☁️ Sync",
+        syncPanelTitle:"Cloud sync",
+        syncPanelDesc:"Use the same config on every device to keep favorites, playlists and settings in sync.",
+        syncCodeLabel:"Sync code",
+        syncCodePh:"e.g. my-music-2026",
+        syncGistLabel:"Gist ID",
+        syncGistPh:"Your Secret Gist ID on GitHub",
+        syncTokenLabel:"GitHub token",
+        syncTokenPh:"A PAT with gist scope only",
+        syncAutoLabel:"Auto sync (upload on change, download on open)",
+        syncHelp:"Create an empty Secret Gist on GitHub, then paste its ID and a gist-only token here. Other devices use the same values. The token stays in this browser only.",
+        syncSaveBtn:"Save config",
+        syncUploadBtn:"↑ Upload",
+        syncDownloadBtn:"↓ Download",
+        syncStatusIdle:"",
+        syncStatusWorking:"Syncing…",
+        toastSyncSaved:"Cloud sync settings saved.",
+        toastSyncNeedConfig:"Please fill in sync code, Gist ID and token first.",
+        toastSyncUploaded:"Uploaded to cloud.",
+        toastSyncDownloaded:"Cloud sync finished.",
+        toastSyncUpToDate:"Nothing new in the cloud — you are up to date.",
+        toastSyncNoData:"No cloud backup yet. Please upload first.",
+        toastSyncFailed:"Sync failed. Check Gist ID, token and your connection.",
+        toastSyncMerged:"Cloud favorites merged into this device."
       }
     };
 
@@ -2155,6 +2114,10 @@
         const key=el.dataset.i18n;
         if(key) el.textContent = t(key);
       });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el=>{
+        const key=el.dataset.i18nPh;
+        if(key) el.placeholder = t(key);
+      });
       dom.searchInput.placeholder = lang==='zh'
         ? '输入歌名 / 歌手，回车搜索…'
         : 'Type song / artist, press Enter…';
@@ -2163,6 +2126,7 @@
         : 'e.g. Commute mix / Music favorites';
       if(dom.playlistSelect) renderPlaylistOptions();
       updatePlaylistInfoLabel();
+      scheduleAutoPush();
     }
 
     function setTheme(theme){
@@ -2179,6 +2143,7 @@
         try{hasCustom=!!localStorage.getItem(AVATAR_STORAGE_KEY);}catch(e){}
         if(!hasCustom) dom.avatarImg.src=getDefaultAvatarSrc();
       }
+      scheduleAutoPush();
     }
 
     // ========== 旧的质量映射函数，暂时保留（不再使用 API 的 quality 字段） ==========
@@ -2263,6 +2228,7 @@
         meta.lastChange=Date.now();
         localStorage.setItem(BACKUP_META_KEY,JSON.stringify(meta));
       }catch(e){}
+      scheduleAutoPush();
     }
     function markLibraryBackedUp(){
       try{
@@ -2409,6 +2375,173 @@
       ];
     }
     const SETTINGS_BACKUP_TYPE='avril-music-full-settings-v1';
+
+    // ===================== GitHub Gist 云同步 =====================
+    const SYNC_TYPE='avril-music-cloud-sync-v1';
+    const SYNC_FILE_NAME='music-station-sync.json';
+    const SYNC_CODE_KEY='avril-music-sync-code';
+    const SYNC_GIST_KEY='avril-music-sync-gist-id';
+    const SYNC_TOKEN_KEY='avril-music-sync-token';
+    const SYNC_AUTO_KEY='avril-music-sync-auto';
+    const SYNC_LAST_PULL_KEY='avril-music-sync-last-pull';
+    const SYNC_LAST_PUSH_KEY='avril-music-sync-last-push';
+
+    let syncReady=false;      // 初始化完成后才允许自动上传
+    let syncApplying=false;   // 正在应用云端数据，避免回环上传
+    let autoPushTimer=null;
+
+    function getSyncConfig(){
+      let code='', gistId='', token='', auto=true;
+      try{
+        code=(localStorage.getItem(SYNC_CODE_KEY)||'').trim();
+        gistId=(localStorage.getItem(SYNC_GIST_KEY)||'').trim();
+        token=(localStorage.getItem(SYNC_TOKEN_KEY)||'').trim();
+        auto=localStorage.getItem(SYNC_AUTO_KEY)!=='0';
+      }catch(e){}
+      return {code,gistId,token,auto,ready:!!(code&&gistId&&token)};
+    }
+    function setSyncStatus(msg){
+      if(dom.syncStatus) dom.syncStatus.textContent = msg || t('syncStatusIdle');
+    }
+    function fillSyncForm(){
+      const cfg=getSyncConfig();
+      if(dom.syncCodeInput) dom.syncCodeInput.value=cfg.code;
+      if(dom.syncGistInput) dom.syncGistInput.value=cfg.gistId;
+      if(dom.syncTokenInput) dom.syncTokenInput.value=cfg.token;
+      if(dom.syncAutoCheck) dom.syncAutoCheck.checked=cfg.auto;
+    }
+    function saveSyncConfig(){
+      try{
+        localStorage.setItem(SYNC_CODE_KEY,(dom.syncCodeInput.value||'').trim());
+        localStorage.setItem(SYNC_GIST_KEY,(dom.syncGistInput.value||'').trim());
+        localStorage.setItem(SYNC_TOKEN_KEY,(dom.syncTokenInput.value||'').trim());
+        localStorage.setItem(SYNC_AUTO_KEY,dom.syncAutoCheck.checked?'1':'0');
+      }catch(e){}
+      showToast(t('toastSyncSaved'));
+    }
+    function openSyncModal(){
+      fillSyncForm();
+      if(dom.syncModal) dom.syncModal.classList.add('show');
+    }
+    function gistApiHeaders(cfg,withBody){
+      const h={ 'Authorization':'Bearer '+cfg.token, 'Accept':'application/vnd.github+json' };
+      if(withBody) h['Content-Type']='application/json';
+      return h;
+    }
+
+    async function pushToCloud(isAuto){
+      const cfg=getSyncConfig();
+      if(!cfg.ready){ if(!isAuto) showToast(t('toastSyncNeedConfig')); return false; }
+      setSyncStatus(t('syncStatusWorking'));
+      try{
+        const settings={};
+        getAllSettingsKeys().forEach(k=>{
+          try{ const v=localStorage.getItem(k); if(v!==null) settings[k]=v; }catch(e){}
+        });
+        const updatedAt=Date.now();
+        const payload={ app:'Music Station', type:SYNC_TYPE, syncCode:cfg.code, updatedAt, settings };
+        const res=await fetch('https://api.github.com/gists/'+encodeURIComponent(cfg.gistId),{
+          method:'PATCH',
+          headers:gistApiHeaders(cfg,true),
+          body:JSON.stringify({files:{ [SYNC_FILE_NAME]:{content:JSON.stringify(payload)} }})
+        });
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        try{
+          localStorage.setItem(SYNC_LAST_PUSH_KEY,String(updatedAt));
+          localStorage.setItem(SYNC_LAST_PULL_KEY,String(updatedAt));
+        }catch(e){}
+        if(!isAuto) showToast(t('toastSyncUploaded'));
+        setSyncStatus('');
+        return true;
+      }catch(err){
+        console.error('cloud push failed',err);
+        if(!isAuto) showToast(t('toastSyncFailed'));
+        setSyncStatus('');
+        return false;
+      }
+    }
+
+    async function applyCloudPayload(payload){
+      const settings=(payload && payload.settings && typeof payload.settings==='object') ? payload.settings : {};
+      syncApplying=true;
+      try{
+        // 收藏/歌单：按 uid 并集合并，保留两端各自新增
+        const libRaw=settings[LIBRARY_STORAGE_KEY];
+        if(libRaw){
+          try{
+            const lib=JSON.parse(libRaw);
+            if(lib && (Array.isArray(lib.favorites) || Array.isArray(lib.playlists))) importPlaylistData(lib);
+          }catch(e){ console.warn('cloud library merge failed',e); }
+        }
+        // 其余偏好设置：以云端为准（同步凭证 key 不覆盖）
+        const skip=new Set([LIBRARY_STORAGE_KEY,SYNC_CODE_KEY,SYNC_GIST_KEY,SYNC_TOKEN_KEY,SYNC_AUTO_KEY,SYNC_LAST_PULL_KEY,SYNC_LAST_PUSH_KEY]);
+        Object.keys(settings).forEach(k=>{
+          if(skip.has(k)) return;
+          try{
+            if(settings[k]!==null && settings[k]!==undefined) localStorage.setItem(k,settings[k]);
+            else localStorage.removeItem(k);
+          }catch(e){}
+        });
+        loadSignature();
+        loadSiteTitle();
+        loadAvatar();
+        state.language=resolveInitialLanguage();
+        try{ const th=localStorage.getItem('avril-music-theme'); if(th) state.theme=th; }catch(e){}
+        setLanguage(state.language);
+        setTheme(state.theme);
+        updateMainFavButton();
+        try{ localStorage.setItem(SYNC_LAST_PULL_KEY,String(payload.updatedAt||Date.now())); }catch(e){}
+      }finally{
+        syncApplying=false;
+      }
+    }
+
+    async function pullFromCloud(isAuto){
+      const cfg=getSyncConfig();
+      if(!cfg.ready){ if(!isAuto) showToast(t('toastSyncNeedConfig')); return false; }
+      setSyncStatus(t('syncStatusWorking'));
+      try{
+        const res=await fetch('https://api.github.com/gists/'+encodeURIComponent(cfg.gistId)+'?t='+Date.now(),{
+          headers:gistApiHeaders(cfg,false),
+          cache:'no-store'
+        });
+        if(!res.ok) throw new Error('HTTP '+res.status);
+        const data=await res.json();
+        const file=data.files && data.files[SYNC_FILE_NAME];
+        if(!file || !file.content){ if(!isAuto) showToast(t('toastSyncNoData')); setSyncStatus(''); return false; }
+        const payload=JSON.parse(file.content);
+        if(payload.syncCode && payload.syncCode!==cfg.code){
+          if(!isAuto) showToast(t('toastSyncFailed'));
+          setSyncStatus('');
+          return false;
+        }
+        let lastPull=0;
+        try{ lastPull=parseInt(localStorage.getItem(SYNC_LAST_PULL_KEY)||'0',10)||0; }catch(e){}
+        if((payload.updatedAt||0)<=lastPull){
+          if(!isAuto) showToast(t('toastSyncUpToDate'));
+          setSyncStatus('');
+          return true;
+        }
+        await applyCloudPayload(payload);
+        if(!isAuto) showToast(t('toastSyncDownloaded'));
+        setSyncStatus('');
+        return true;
+      }catch(err){
+        console.error('cloud pull failed',err);
+        if(!isAuto) showToast(t('toastSyncFailed'));
+        setSyncStatus('');
+        return false;
+      }
+    }
+
+    function scheduleAutoPush(){
+      if(syncApplying || !syncReady) return;
+      const cfg=getSyncConfig();
+      if(!cfg.ready || !cfg.auto) return;
+      clearTimeout(autoPushTimer);
+      autoPushTimer=setTimeout(()=>{ pushToCloud(true); },2500);
+    }
+
 
     function exportAllSettings(){
       const settings={};
@@ -3707,6 +3840,14 @@
       dom.backupBtn=$('backup-btn');
       dom.restoreBtn=$('restore-btn');
       dom.restoreInput=$('restore-input');
+      dom.syncBtn=$('sync-btn');
+      dom.syncModal=$('sync-modal');
+      dom.syncCloseBtn=$('sync-close');
+      dom.syncCodeInput=$('sync-code-input');
+      dom.syncGistInput=$('sync-gist-input');
+      dom.syncTokenInput=$('sync-token-input');
+      dom.syncAutoCheck=$('sync-auto-check');
+      dom.syncStatus=$('sync-status');
       dom.signatureLine=$('signature-line');
       dom.addCurrentBtn=$('add-current-btn');
 
@@ -3715,10 +3856,6 @@
       dom.playlistConfirmBtn=$('playlist-confirm-btn');
       dom.playlistCancelBtn=$('playlist-cancel-btn');
       dom.playlistCloseBtn=$('playlist-close');
-
-      dom.shortcutToggleBtn=$('shortcut-toggle-btn');
-      dom.shortcutModal=$('shortcut-modal');
-      dom.shortcutCloseBtn=$('shortcut-close');
 
       dom.siteTitle=$('site-title');
       dom.avatarBox=$('avatar-box');
@@ -3868,6 +4005,15 @@
       if(dom.backupBtn) dom.backupBtn.addEventListener('click',exportAllSettings);
       if(dom.restoreBtn) dom.restoreBtn.addEventListener('click',()=>dom.restoreInput.click());
       if(dom.restoreInput) dom.restoreInput.addEventListener('change',handleRestoreFile);
+      if(dom.syncBtn) dom.syncBtn.addEventListener('click',openSyncModal);
+      if(dom.syncCloseBtn) dom.syncCloseBtn.addEventListener('click',()=>dom.syncModal.classList.remove('show'));
+      if(dom.syncModal) dom.syncModal.addEventListener('click',e=>{ if(e.target===dom.syncModal) dom.syncModal.classList.remove('show'); });
+      const syncSaveBtn=$('sync-save-btn');
+      const syncUploadBtn=$('sync-upload-btn');
+      const syncDownloadBtn=$('sync-download-btn');
+      if(syncSaveBtn) syncSaveBtn.addEventListener('click',saveSyncConfig);
+      if(syncUploadBtn) syncUploadBtn.addEventListener('click',()=>pushToCloud(false));
+      if(syncDownloadBtn) syncDownloadBtn.addEventListener('click',()=>pullFromCloud(false));
       setupSignature();
       setupSiteTitle();
       setupAvatar();
@@ -3880,10 +4026,6 @@
         renderPlaylistList();
       });
       dom.addCurrentBtn.addEventListener('click',addCurrentToPlaylist);
-
-      dom.shortcutToggleBtn.addEventListener('click',()=>{dom.shortcutModal.classList.add('show');});
-      dom.shortcutCloseBtn.addEventListener('click',()=>{dom.shortcutModal.classList.remove('show');});
-      dom.shortcutModal.addEventListener('click',e=>{if(e.target===dom.shortcutModal)dom.shortcutModal.classList.remove('show');});
 
       document.querySelectorAll('.playmode-btn').forEach(btn=>{
         btn.addEventListener('click',()=>{
@@ -3900,15 +4042,15 @@
         const tag=active ? active.tagName.toLowerCase() : '';
         const typing=(tag==='input'||tag==='textarea'||(active && active.isContentEditable));
         const playlistOpen=dom.playlistModal.classList.contains('show');
-        const shortcutOpen=dom.shortcutModal.classList.contains('show');
+        const syncOpen=dom.syncModal && dom.syncModal.classList.contains('show');
 
         if(e.key==='Escape'){
           if(playlistOpen)closePlaylistModal();
-          if(shortcutOpen)dom.shortcutModal.classList.remove('show');
+          if(syncOpen)dom.syncModal.classList.remove('show');
           return;
         }
 
-        if(playlistOpen || shortcutOpen){
+        if(playlistOpen || syncOpen){
           return;
         }
 
@@ -3951,6 +4093,7 @@
         if(v) localStorage.setItem(SIGNATURE_STORAGE_KEY,v);
         else localStorage.removeItem(SIGNATURE_STORAGE_KEY);
       }catch(e){}
+      scheduleAutoPush();
     }
     function setupSignature(){
       if(!dom.signatureLine) return;
@@ -3999,6 +4142,7 @@
         if(v){ localStorage.setItem(SITE_TITLE_STORAGE_KEY,v); dom.siteTitle.dataset.custom='1'; }
         else{ localStorage.removeItem(SITE_TITLE_STORAGE_KEY); delete dom.siteTitle.dataset.custom; }
       }catch(e){}
+      scheduleAutoPush();
     }
     function setupSiteTitle(){
       if(!dom.siteTitle) return;
@@ -4065,6 +4209,7 @@
               dom.avatarImg.src=data;
               try{
                 localStorage.setItem(AVATAR_STORAGE_KEY,data);
+                scheduleAutoPush();
                 showToast(state.language==='en'?'Avatar updated':'头像已更新');
               }catch(err){
                 showToast(state.language==='en'?'Avatar is too large to save':'头像过大，保存失败');
@@ -4135,6 +4280,9 @@
       setPlaymodeUI();
       dom.audio.volume=parseFloat(dom.volumeSlider.value);
       checkBackupReminder();
+      syncReady=true;
+      const syncCfg=getSyncConfig();
+      if(syncCfg.ready && syncCfg.auto) pullFromCloud(true);
     }
 
     document.addEventListener('DOMContentLoaded',init);
