@@ -6,7 +6,8 @@
   Changes (2026): Music dark neon theme and inline SVG avatar;
   editable personal signature; footer attribution linking to the original
   repository; a static library.json backup/restore workflow for favorites;
-  and a switchable QQ Music green skin alongside the default dark skin.
+  a switchable QQ Music green skin alongside the default dark skin;
+  and local-file / direct-link audio sources that reuse the existing player core.
   See LICENSE in this repository for the full license and attribution.
 -->
 <html lang="en">
@@ -1249,6 +1250,54 @@
       margin-top:4px;
     }
 
+    /* ===== 新增：本地 / 链接 音源入口 ===== */
+    .local-source-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .local-source-row .btn{
+      flex:1 1 auto;
+      padding:6px 8px;
+      font-size:11px;
+      white-space:nowrap;
+    }
+    /* 播放列表「本地/链接」卡片内的入口行 */
+    .playlist-local-source{
+      padding:2px 0 8px;
+      margin-bottom:6px;
+      border-bottom:1px solid var(--border-subtle);
+    }
+    .source-dot.local { background:#ffb454; color:#ffb454; }
+    .source-dot.link  { background:#9aa7ff; color:#9aa7ff; }
+    .source-pill.source-local { color:#ffcf8a; background:rgba(255,180,84,0.12); }
+    .source-pill.source-link  { color:#b9c2ff; background:rgba(154,167,255,0.12); }
+    html[data-theme="blue"] .source-dot.local { background:#e08a1e !important; color:#e08a1e !important; }
+    html[data-theme="blue"] .source-dot.link  { background:#6a76c9 !important; color:#6a76c9 !important; }
+    html[data-theme="blue"] .source-pill.source-local { color:#a8651a !important; background:rgba(224,138,30,0.12) !important; }
+    html[data-theme="blue"] .source-pill.source-link  { color:#4a559f !important; background:rgba(106,118,201,0.12) !important; }
+
+    /* 宽版弹窗（音频链接） */
+    .modal.modal-wide{ max-width:520px; }
+    .modal-field-label{
+      display:block;
+      font-size:11px;
+      color:var(--text-sub);
+      margin:6px 0 4px;
+    }
+    .modal select{
+      width:100%;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.22);
+      background:rgba(4,6,20,0.96);
+      color:var(--text-main);
+      font-size:12px;
+      outline:none;
+      margin-bottom:10px;
+    }
+    .modal-hint{ font-size:10px; color:var(--text-sub); line-height:1.6; margin:4px 0 8px; }
+    html[data-theme="blue"] .modal select{ background:rgba(255,255,255,0.95) !important; border:1px solid rgba(49,194,124,0.6) !important; color:#234a38 !important; }
 
     @media (max-width:1080px){
       .layout{
@@ -1760,6 +1809,7 @@
           <div class="playlist-tabs ripple-target">
             <div class="playlist-tab active" data-tab="favorites" data-i18n="tabFavorites">我的收藏</div>
             <div class="playlist-tab" data-tab="playlists" data-i18n="tabCustomLists">自建歌单</div>
+            <div class="playlist-tab" data-tab="local" data-i18n="tabLocal">本地/链接</div>
           </div>
         </div>
 
@@ -1786,6 +1836,11 @@
                 <input id="import-playlist-input" type="file" accept="application/json,.json" style="display:none;" />
               </div>
             </div>
+          </div>
+          <div id="playlist-local-source" class="local-source-row playlist-local-source" style="display:none;">
+            <button id="local-file-btn" class="btn btn-secondary ripple-target" data-i18n="localFileBtn" title="选择电脑里的音频文件">📁 本地文件</button>
+            <button id="url-add-btn" class="btn btn-secondary ripple-target" data-i18n="urlAddBtn" title="添加音频直链">🔗 链接音乐</button>
+            <input id="local-audio-input" type="file" accept="audio/*" multiple style="display:none;" />
           </div>
           <div id="playlist-list" class="playlist-list"></div>
         </div>
@@ -1851,6 +1906,29 @@
         <button id="sync-save-btn" class="btn btn-ghost ripple-target" data-i18n="syncSaveBtn">保存配置</button>
         <button id="sync-download-btn" class="btn btn-ghost ripple-target" data-i18n="syncDownloadBtn">↓ 下载</button>
         <button id="sync-upload-btn" class="btn btn-secondary ripple-target" data-i18n="syncUploadBtn">↑ 上传</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 音频直链弹窗 -->
+  <div id="url-modal" class="modal-backdrop">
+    <div class="modal modal-wide ripple-target">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <div class="modal-title-icon">🔗</div>
+          <span data-i18n="urlModalTitle">添加音频链接</span>
+        </div>
+        <button id="url-modal-close" class="modal-close-btn">×</button>
+      </div>
+      <p class="modal-desc" data-i18n="urlModalDesc">粘贴一个可直接访问的音频文件地址（mp3 / m4a / wav / flac 等），可一次添加多行。</p>
+      <label class="modal-field-label" data-i18n="urlLinkLabel">音频链接（每行一个）</label>
+      <input id="url-modal-input" type="text" placeholder="https://example.com/song.mp3" />
+      <label class="modal-field-label" data-i18n="urlNameLabel">歌名（可选，多个用 | 分隔）</label>
+      <input id="url-name-input" type="text" placeholder="歌名" />
+      <p class="modal-hint" data-i18n="urlModalHint">提示：链接需为音频文件的真实地址，且允许跨域访问才能播放。</p>
+      <div class="modal-actions">
+        <button id="url-modal-cancel" class="btn btn-ghost ripple-target" data-i18n="modalCancel">取消</button>
+        <button id="url-modal-confirm" class="btn btn-secondary ripple-target" data-i18n="urlModalConfirm">添加并播放</button>
       </div>
     </div>
   </div>
@@ -1933,6 +2011,23 @@
         sourceQQ:"QQ音乐",
         sourceKuwo:"酷我",
         sourceJoox:"JOOX",
+        sourceLocal:"本地",
+        sourceLink:"链接",
+        localFileBtn:"📁 本地文件",
+        urlAddBtn:"🔗 链接音乐",
+        tabLocal:"本地/链接",
+        playlistInfoLocal:"本地与链接列表",
+        urlModalTitle:"添加音频链接",
+        urlModalDesc:"粘贴一个可直接访问的音频文件地址（mp3 / m4a / wav / flac 等），可一次添加多行。",
+        urlLinkLabel:"音频链接（每行一个）",
+        urlNameLabel:"歌名（可选，多个用 | 分隔）",
+        urlModalHint:"提示：链接需为音频文件的真实地址，且允许跨域访问才能播放。",
+        urlModalConfirm:"添加并播放",
+        toastNoLocalFiles:"没有可播放的音频文件，请选择 mp3 / m4a / wav / flac 等格式。",
+        toastLocalAdded:"已添加本地音乐",
+        toastUrlEmpty:"请先粘贴音频链接。",
+        toastUrlAdded:"已添加链接音乐",
+        toastSavedToLocal:"已加入「本地/链接」列表",
         modalNewPlaylistTitle:"新建歌单",
         modalNewPlaylistDesc:"给你的歌单取一个可爱的名字吧～",
         modalConfirm:"确定",
@@ -2035,6 +2130,23 @@
         sourceQQ:"QQ Music",
         sourceKuwo:"Kuwo",
         sourceJoox:"JOOX",
+        sourceLocal:"Local",
+        sourceLink:"Link",
+        localFileBtn:"📁 Local files",
+        urlAddBtn:"🔗 Audio link",
+        tabLocal:"Local/links",
+        playlistInfoLocal:"Local & linked tracks",
+        urlModalTitle:"Add audio link",
+        urlModalDesc:"Paste a direct audio file URL (mp3 / m4a / wav / flac etc.). One per line is supported.",
+        urlLinkLabel:"Audio URLs (one per line)",
+        urlNameLabel:"Titles (optional, separated by |)",
+        urlModalHint:"Note: the URL must point to a real audio file that allows cross-origin access.",
+        urlModalConfirm:"Add and play",
+        toastNoLocalFiles:"No playable audio files. Choose mp3 / m4a / wav / flac etc.",
+        toastLocalAdded:"Local music added",
+        toastUrlEmpty:"Paste an audio URL first.",
+        toastUrlAdded:"Audio link added",
+        toastSavedToLocal:"Added to Local/links list",
         modalNewPlaylistTitle:"Create Playlist",
         modalNewPlaylistDesc:"Give your playlist a cute name!",
         modalConfirm:"Confirm",
@@ -2079,6 +2191,7 @@
       trackMap:new Map(),
       favorites:[],
       playlists:[],
+      localTracks:[],   // 本地文件 / 音频直链 曲目
       currentTrack:null,
       playContext:{type:'results',index:-1,playlistId:null},
       playMode:'list',
@@ -2107,6 +2220,7 @@
 
     const LIBRARY_STORAGE_KEY = 'avril-music-library-v1';
     const PLAYMODE_STORAGE_KEY = 'avril-music-playmode';
+    const LOCAL_MUSIC_STORAGE_KEY = 'avril-music-locals-v1';
 
     const dom = {};
     let audioLevel = 0;
@@ -2248,6 +2362,190 @@
       track.lrc=null;
       track.lrcUrl=null;
       return track;
+    }
+
+    // ===================== 来源标记 / 名称解析 =====================
+    function sourceI18nKey(s){
+      if(s==='netease')return 'sourceNetease';
+      if(s==='qq')return 'sourceQQ';
+      if(s==='joox')return 'sourceJoox';
+      if(s==='local')return 'sourceLocal';
+      if(s==='link')return 'sourceLink';
+      return 'sourceKuwo';
+    }
+    function decodeFileName(name){
+      try{return decodeURIComponent((name||'').split('/').filter(Boolean).pop()||'');}
+      catch(e){return (name||'').split('/').filter(Boolean).pop()||'';}
+    }
+    function nameFromUrl(url){
+      let base='';
+      try{
+        const u=new URL(url,window.location.href);
+        base=decodeFileName(u.pathname);
+      }catch(e){
+        base=decodeFileName(String(url||'').split('?')[0]);
+      }
+      base=base.replace(/\.(mp3|m4a|aac|wav|flac|ogg|opus)$/i,'').replace(/[_-]+/g,' ').trim();
+      return base;
+    }
+    // 把本地/链接文件统一成播放器可直接播放的 track（audioUrl 已就位，无需再抓详情）
+    function makeSourceTrack(opts){
+      const q=(opts.source==='local')?{tag:null,label:''}:inferQualityFromUrl(opts.audioUrl||'');
+      return {
+        uid:opts.uid,
+        source:opts.source,
+        title:opts.title||'Untitled',
+        artist:opts.artist||'',
+        album:'',
+        cover:null,
+        audioUrl:opts.audioUrl||null,
+        lrc:null,
+        lrcUrl:null,
+        detailsLoaded:true,
+        quality:q.tag,
+        qualityLabel:q.label,
+        originUrl:opts.originUrl||null   // 链接的原始地址
+      };
+    }
+
+    // ===================== 本地 / 链接列表 持久化 =====================
+    function saveLocalTracks(){
+      try{
+        // blob: 本地文件地址刷新后失效，不写入磁盘；http(s) 链接可长期保存
+        const arr=state.localTracks
+          .filter(x=>x && /^https?:/i.test(x.audioUrl||''))
+          .map(x=>({
+            uid:x.uid, source:x.source, title:x.title, artist:x.artist,
+            audioUrl:x.audioUrl, quality:x.quality, qualityLabel:x.qualityLabel,
+            originUrl:x.originUrl||null
+          }));
+        localStorage.setItem(LOCAL_MUSIC_STORAGE_KEY,JSON.stringify(arr));
+        scheduleAutoPush();
+      }catch(e){console.warn('save local tracks failed',e);}
+    }
+    function loadLocalTracks(){
+      try{
+        const raw=localStorage.getItem(LOCAL_MUSIC_STORAGE_KEY);
+        if(!raw)return;
+        const arr=JSON.parse(raw);
+        if(!Array.isArray(arr))return;
+        arr.forEach((x,idx)=>{
+          if(!x || !/^https?:/i.test(x.audioUrl||''))return;
+          const tr=makeSourceTrack({
+            uid:x.uid||('link-restored-'+idx+'-'+Date.now()),
+            source:x.source==='local'?'local':'link',
+            title:x.title, artist:x.artist, audioUrl:x.audioUrl, originUrl:x.originUrl
+          });
+          if(x.qualityLabel){tr.quality=x.quality;tr.qualityLabel=x.qualityLabel;}
+          if(!state.localTracks.some(t=>t.uid===tr.uid)){
+            state.localTracks.push(tr);
+            state.trackMap.set(tr.uid,tr);
+          }
+        });
+      }catch(e){console.warn('load local tracks failed',e);}
+    }
+    function addSourceTracks(tracks,playFirst){
+      let added=0;
+      const first=tracks && tracks[0];
+      tracks.forEach(tr=>{
+        if(!tr||!tr.uid||!tr.audioUrl)return;
+        if(state.localTracks.some(x=>x.uid===tr.uid))return;
+        state.localTracks.push(tr);
+        state.trackMap.set(tr.uid,tr);
+        added++;
+      });
+      if(!added){
+        showToast(t('toastAlreadyInList'));
+        return;
+      }
+      saveLocalTracks();
+      // 自动切到"本地/链接"标签，让新加的曲目可见
+      document.querySelectorAll('.playlist-tab').forEach(el=>{
+        el.classList.toggle('active',el.dataset.tab==='local');
+      });
+      state.playContext.type='local';
+      state.playContext.playlistId=null;
+      renderPlaylistList();
+      renderMiniSearchList();
+      if(playFirst && first){
+        const idx=state.localTracks.findIndex(x=>x.uid===first.uid);
+        state.playContext={type:'local',index:idx,playlistId:null};
+        playTrack(first,state.playContext);
+      }
+    }
+    function removeTrackFromLocal(uid){
+      const idx=state.localTracks.findIndex(x=>x.uid===uid);
+      if(idx<0)return;
+      const removed=state.localTracks.splice(idx,1)[0];
+      if(removed && /^blob:/i.test(removed.audioUrl||'')){
+        try{URL.revokeObjectURL(removed.audioUrl);}catch(e){}
+      }
+      if(state.playContext.type==='local'){
+        if(state.currentTrack && state.currentTrack.uid===uid){
+          state.playContext.index=state.localTracks.length?Math.min(idx,state.localTracks.length-1):-1;
+        }else if(idx<state.playContext.index){
+          state.playContext.index-=1;
+        }else if(state.playContext.index>=state.localTracks.length){
+          state.playContext.index=state.localTracks.length-1;
+        }
+      }
+      saveLocalTracks();
+      renderPlaylistList();
+      showToast(t('toastTrackRemovedFromPlaylist'));
+    }
+
+    // ===================== 本地文件 =====================
+    function handleLocalFiles(fileList){
+      const files=Array.from(fileList||[]).filter(f=>{
+        const n=(f.name||'').toLowerCase();
+        return (f.type && f.type.indexOf('audio/')===0) || /\.(mp3|m4a|aac|wav|flac|ogg|opus|webm)$/.test(n);
+      });
+      if(!files.length){showToast(t('toastNoLocalFiles'));return;}
+      const tracks=[];
+      files.forEach((file,i)=>{
+        let title=(file.name||'Track '+(i+1)).replace(/\.(mp3|m4a|aac|wav|flac|ogg|opus|webm)$/i,'');
+        let artist='';
+        const parts=title.split(/\s+-\s+/);
+        if(parts.length>=2){artist=parts.shift().trim();title=parts.join(' - ').trim();}
+        tracks.push(makeSourceTrack({
+          uid:'local-'+Date.now()+'-'+i+'-'+Math.random().toString(16).slice(2),
+          source:'local',
+          title:title||('Track '+(i+1)),
+          artist:artist,
+          audioUrl:URL.createObjectURL(file)
+        }));
+      });
+      addSourceTracks(tracks,true);
+      showToast(t('toastLocalAdded'));
+    }
+
+    // ===================== 音频直链 =====================
+    function openUrlModal(){
+      if(!dom.urlModal)return;
+      dom.urlModalInput.value='';
+      dom.urlNameInput.value='';
+      dom.urlModal.classList.add('show');
+      setTimeout(()=>dom.urlModalInput.focus(),50);
+    }
+    function closeUrlModal(){
+      if(dom.urlModal)dom.urlModal.classList.remove('show');
+    }
+    function handleAddUrls(){
+      if(!dom.urlModalInput)return;
+      const lines=dom.urlModalInput.value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+      const valid=lines.filter(u=>/^https?:\/\//i.test(u));
+      if(!valid.length){showToast(t('toastUrlEmpty'));return;}
+      const names=(dom.urlNameInput.value||'').split('|').map(s=>s.trim());
+      const tracks=valid.map((u,i)=>makeSourceTrack({
+        uid:'link-'+u,
+        source:'link',
+        title:names[i]||names[0]||nameFromUrl(u)||('Link '+(i+1)),
+        audioUrl:u,
+        originUrl:u
+      }));
+      closeUrlModal();
+      addSourceTracks(tracks,true);
+      showToast(t('toastUrlAdded'));
     }
 
     function getLibrarySnapshot(){
@@ -2415,7 +2713,8 @@
         'avril-music-signature',
         'avril-music-site-title',
         'avril-music-avatar',
-        'avril-music-playmode'
+        'avril-music-playmode',
+        'avril-music-locals-v1'
       ];
     }
     const SETTINGS_BACKUP_TYPE='avril-music-full-settings-v1';
@@ -2529,6 +2828,27 @@
         loadSignature();
         loadSiteTitle();
         loadAvatar();
+        // 云同步里的本地/链接列表：覆盖本地（仅 http(s) 项）
+        try{
+          const localsRaw=settings[LOCAL_MUSIC_STORAGE_KEY];
+          if(localsRaw){
+            const arr=typeof localsRaw==='string'?JSON.parse(localsRaw):localsRaw;
+            if(Array.isArray(arr)){
+              state.localTracks=[];
+              arr.forEach(x=>{
+                if(!x||!/^https?:/i.test(x.audioUrl||''))return;
+                const tr=makeSourceTrack({
+                  uid:x.uid||('link-cloud-'+Date.now()+'-'+Math.random().toString(16).slice(2)),
+                  source:x.source==='local'?'local':'link',
+                  title:x.title,artist:x.artist,audioUrl:x.audioUrl,originUrl:x.originUrl
+                });
+                state.localTracks.push(tr);
+                state.trackMap.set(tr.uid,tr);
+              });
+            }
+          }
+        }catch(e){console.warn('cloud locals apply failed',e);}
+        renderPlaylistList();
         state.language=resolveInitialLanguage();
         try{ const th=localStorage.getItem('avril-music-theme'); if(th) state.theme=th; }catch(e){}
         loadPlayMode();
@@ -2630,8 +2950,10 @@
       // 重置内存状态后重新加载
       state.favorites=[];
       state.playlists=[];
+      state.localTracks=[];
       if(state.trackMap && state.trackMap.clear) state.trackMap.clear();
       loadLibraryFromStorage();
+      loadLocalTracks();
       await loadSharedLibrary();
       loadSignature();
       loadSiteTitle();
@@ -3245,6 +3567,11 @@
     }
 
     async function ensureTrackDetails(track){
+      // 本地文件 / 音频直链：audioUrl 已就位，无需调用在线详情接口
+      if(track.source==='local' || track.source==='link'){
+        track.detailsLoaded=true;
+        return;
+      }
       if(track.detailsLoaded && track.audioUrl && (track.lrc || !track.lrcUrl)) return;
       dom.playerStatus.textContent=t('playerStatusLoading');
       if(track.source==='netease') await fetchNeteaseDetails(track);
@@ -3369,9 +3696,7 @@
         dom.trackArtist.textContent=track.artist||'';
 
         const sk=track.source;
-        const key=sk==='netease'?'sourceNetease':
-                  sk==='qq'?'sourceQQ':
-                  sk==='joox'?'sourceJoox':'sourceKuwo';
+        const key=sourceI18nKey(sk);
         dom.trackSourcePill.style.display='inline-flex';
         dom.trackSourcePill.className='source-pill source-'+sk;
         dom.trackSourcePill.innerHTML='';
@@ -3438,6 +3763,7 @@
         return list;
       }
       if(tp==='favorites')return state.favorites;
+      if(tp==='local')return state.localTracks;
       if(tp==='playlist'){
         const pl=state.playlists.find(p=>p.id===state.playContext.playlistId);
         return pl?pl.tracks:[];
@@ -3449,6 +3775,7 @@
       let list;
       if(type==='results') list=getInterleavedSearchList();
       else if(type==='favorites') list=state.favorites;
+      else if(type==='local') list=state.localTracks;
       else{
         const pl=state.playlists.find(p=>p.id===plId);
         list=pl?pl.tracks:[];
@@ -3587,9 +3914,7 @@
         src.className='mini-source';
         const dot=document.createElement('span');
         dot.className='source-dot '+track.source;
-        const key=track.source==='netease'?'sourceNetease':
-                 track.source==='qq'?'sourceQQ':
-                 track.source==='joox'?'sourceJoox':'sourceKuwo';
+        const key=sourceI18nKey(track.source);
         const txt=document.createElement('span');
         txt.textContent=t(key);
         src.appendChild(dot);src.appendChild(txt);
@@ -3617,6 +3942,7 @@
     function updatePlaylistInfoLabel(){
       const tab=document.querySelector('.playlist-tab.active')?.dataset.tab||'favorites';
       if(tab==='favorites') dom.playlistInfo.textContent = t('playlistInfoFavorites');
+      else if(tab==='local') dom.playlistInfo.textContent = t('playlistInfoLocal');
       else {
         const pl=state.playlists.find(p=>p.id===dom.playlistSelect.value);
         const base=t('playlistInfoPlaylist');
@@ -3628,9 +3954,16 @@
       const wrap=dom.playlistList;
       wrap.innerHTML='';
       const activeTab=document.querySelector('.playlist-tab.active')?.dataset.tab||'favorites';
+      // 「本地/链接」入口行仅在该卡片下显示
+      if(dom.playlistLocalSource){
+        dom.playlistLocalSource.style.display = activeTab==='local' ? 'flex' : 'none';
+      }
       let list=[];
       if(activeTab==='favorites'){
         list=state.favorites;
+        dom.playlistSelectRow.style.display='none';
+      }else if(activeTab==='local'){
+        list=state.localTracks;
         dom.playlistSelectRow.style.display='none';
       }else{
         dom.playlistSelectRow.style.display='flex';
@@ -3662,9 +3995,7 @@
         const aSpan=document.createElement('span'); aSpan.textContent=track.artist||'';
         const sSpan=document.createElement('span');
         const dot=document.createElement('span'); dot.className='source-dot '+track.source;
-        const key=track.source==='netease'?'sourceNetease':
-                 track.source==='qq'?'sourceQQ':
-                 track.source==='joox'?'sourceJoox':'sourceKuwo';
+        const key=sourceI18nKey(track.source);
         const txt=document.createElement('span'); txt.textContent=t(key);
         sSpan.appendChild(dot);sSpan.appendChild(txt);
         sub.appendChild(aSpan);sub.appendChild(sSpan);
@@ -3691,6 +4022,9 @@
           }else if(activeTab==='favorites'){
             const i=state.favorites.findIndex(x=>x.uid===track.uid);
             playFromList('favorites',i);
+          }else if(activeTab==='local'){
+            const i=state.localTracks.findIndex(x=>x.uid===track.uid);
+            playFromList('local',i);
           }else{
             const plId=dom.playlistSelect.value;
             const pl=state.playlists.find(p=>p.id===plId);
@@ -3704,11 +4038,12 @@
         });
         removeBtn.addEventListener('click',ev=>{
           ev.stopPropagation();
-          removeTrackFromCurrentPlaylist(track.uid);
+          if(activeTab==='local') removeTrackFromLocal(track.uid);
+          else removeTrackFromCurrentPlaylist(track.uid);
         });
         act.appendChild(pBtn);
         act.appendChild(fBtn);
-        if(activeTab==='playlists') act.appendChild(removeBtn);
+        if(activeTab==='playlists'||activeTab==='local') act.appendChild(removeBtn);
         item.appendChild(index);item.appendChild(meta);item.appendChild(act);
         item.addEventListener('click',()=>pBtn.click());
         wrap.appendChild(item);
@@ -3919,6 +4254,18 @@
       dom.playlistCancelBtn=$('playlist-cancel-btn');
       dom.playlistCloseBtn=$('playlist-close');
 
+      // 新增：本地 / 链接
+      dom.localFileBtn=$('local-file-btn');
+      dom.localAudioInput=$('local-audio-input');
+      dom.urlAddBtn=$('url-add-btn');
+      dom.playlistLocalSource=$('playlist-local-source');
+      dom.urlModal=$('url-modal');
+      dom.urlModalInput=$('url-modal-input');
+      dom.urlNameInput=$('url-name-input');
+      dom.urlModalClose=$('url-modal-close');
+      dom.urlModalCancel=$('url-modal-cancel');
+      dom.urlModalConfirm=$('url-modal-confirm');
+
       dom.siteTitle=$('site-title');
       dom.avatarBox=$('avatar-box');
       dom.avatarImg=$('avatar-img');
@@ -3963,6 +4310,21 @@
 
       document.querySelectorAll('.source-chip input').forEach(cb=>{
         cb.addEventListener('change',()=>{state.enabledSources[cb.dataset.source]=cb.checked;});
+      });
+
+      // ===== 新增：本地 / 链接 =====
+      if(dom.localFileBtn)dom.localFileBtn.addEventListener('click',()=>dom.localAudioInput.click());
+      if(dom.localAudioInput)dom.localAudioInput.addEventListener('change',e=>{
+        handleLocalFiles(e.target.files);
+        e.target.value='';
+      });
+      if(dom.urlAddBtn)dom.urlAddBtn.addEventListener('click',openUrlModal);
+      if(dom.urlModalClose)dom.urlModalClose.addEventListener('click',closeUrlModal);
+      if(dom.urlModalCancel)dom.urlModalCancel.addEventListener('click',closeUrlModal);
+      if(dom.urlModalConfirm)dom.urlModalConfirm.addEventListener('click',handleAddUrls);
+      if(dom.urlModal)dom.urlModal.addEventListener('click',e=>{if(e.target===dom.urlModal)closeUrlModal();});
+      if(dom.urlModalInput)dom.urlModalInput.addEventListener('keydown',e=>{
+        if(e.key==='Enter' && (e.ctrlKey||e.metaKey))handleAddUrls();
       });
 
       dom.limitSelect.addEventListener('change',()=>{
@@ -4045,6 +4407,8 @@
           const tName=tab.dataset.tab;
           if(tName==='favorites'){
             state.playContext.type='favorites';state.playContext.playlistId=null;
+          }else if(tName==='local'){
+            state.playContext.type='local';state.playContext.playlistId=null;
           }else{
             state.playContext.type='playlist';
             if(state.playlists.length&&!state.playContext.playlistId)state.playContext.playlistId=state.playlists[0].id;
@@ -4103,14 +4467,16 @@
         const typing=(tag==='input'||tag==='textarea'||(active && active.isContentEditable));
         const playlistOpen=dom.playlistModal.classList.contains('show');
         const syncOpen=dom.syncModal && dom.syncModal.classList.contains('show');
+        const urlOpen=dom.urlModal && dom.urlModal.classList.contains('show');
 
         if(e.key==='Escape'){
           if(playlistOpen)closePlaylistModal();
           if(syncOpen)dom.syncModal.classList.remove('show');
+          if(urlOpen)closeUrlModal();
           return;
         }
 
-        if(playlistOpen || syncOpen){
+        if(playlistOpen || syncOpen || urlOpen){
           return;
         }
 
@@ -4327,6 +4693,7 @@
       try{const th=localStorage.getItem('avril-music-theme'); if(th)state.theme=th;}catch(e){}
       loadPlayMode();
       loadLibraryFromStorage();
+      loadLocalTracks();
       loadSignature();
       loadSiteTitle();
       loadAvatar();
