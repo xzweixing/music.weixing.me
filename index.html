@@ -2106,6 +2106,7 @@
     }
 
     const LIBRARY_STORAGE_KEY = 'avril-music-library-v1';
+    const PLAYMODE_STORAGE_KEY = 'avril-music-playmode';
 
     const dom = {};
     let audioLevel = 0;
@@ -2413,7 +2414,8 @@
         'avril-music-backup-meta',
         'avril-music-signature',
         'avril-music-site-title',
-        'avril-music-avatar'
+        'avril-music-avatar',
+        'avril-music-playmode'
       ];
     }
     const SETTINGS_BACKUP_TYPE='avril-music-full-settings-v1';
@@ -2529,8 +2531,10 @@
         loadAvatar();
         state.language=resolveInitialLanguage();
         try{ const th=localStorage.getItem('avril-music-theme'); if(th) state.theme=th; }catch(e){}
+        loadPlayMode();
         setLanguage(state.language);
         setTheme(state.theme);
+        setPlaymodeUI();
         updateMainFavButton();
         try{ localStorage.setItem(SYNC_LAST_PULL_KEY,String(payload.updatedAt||Date.now())); }catch(e){}
       }finally{
@@ -2634,8 +2638,10 @@
       loadAvatar();
       state.language=resolveInitialLanguage();
       try{const th=localStorage.getItem('avril-music-theme'); if(th) state.theme=th;}catch(e){}
+      loadPlayMode();
       setLanguage(state.language);
       setTheme(state.theme);
+      setPlaymodeUI();
       renderPlaylistOptions();
       renderPlaylistList();
       updateMainFavButton();
@@ -3928,6 +3934,13 @@
       });
     }
 
+    function loadPlayMode(){
+      try{
+        const pm=localStorage.getItem(PLAYMODE_STORAGE_KEY);
+        if(pm==='list'||pm==='single'||pm==='shuffle') state.playMode=pm;
+      }catch(e){}
+    }
+
     function setupEvents(){
       document.querySelectorAll('.lang-btn').forEach(btn=>{
         btn.addEventListener('click',()=>setLanguage(btn.dataset.lang));
@@ -4075,10 +4088,12 @@
       document.querySelectorAll('.playmode-btn').forEach(btn=>{
         btn.addEventListener('click',()=>{
           state.playMode=btn.dataset.mode;
+          try{ localStorage.setItem(PLAYMODE_STORAGE_KEY,state.playMode); }catch(e){}
           setPlaymodeUI();
           if(state.playMode==='list')showToast(t('toastPlaymodeList'));
           else if(state.playMode==='single')showToast(t('toastPlaymodeSingle'));
           else showToast(t('toastPlaymodeShuffle'));
+          scheduleAutoPush();
         });
       });
 
@@ -4310,6 +4325,7 @@
       setupDOM();
       state.language=resolveInitialLanguage();
       try{const th=localStorage.getItem('avril-music-theme'); if(th)state.theme=th;}catch(e){}
+      loadPlayMode();
       loadLibraryFromStorage();
       loadSignature();
       loadSiteTitle();
